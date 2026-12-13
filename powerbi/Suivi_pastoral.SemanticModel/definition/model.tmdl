@@ -1,0 +1,17 @@
+model Model
+	culture: fr-FR
+	defaultPowerBIDataSourceVersion: powerBI_V3
+	sourceQueryCulture: en-US
+	dataAccessOptions
+		legacyRedirects
+		returnErrorValuesAsNull
+
+annotation __PBI_TimeIntelligenceEnabled = 0
+
+ref table Indicateurs
+ref table Alertes
+ref table ZoneNatitingou
+ref table Pays
+ref table ListeIndicateurs
+
+ref cultureInfo fr-FR

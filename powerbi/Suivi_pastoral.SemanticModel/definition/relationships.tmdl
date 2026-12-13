@@ -1,0 +1,16 @@
+relationship d18ea26c-af3a-5e15-ae69-9229da0b3e84
+	fromColumn: Indicateurs.pays
+	toColumn: Pays.pays
+
+relationship 70ccd86f-89ac-559e-8d1e-167f3f40b98a
+	fromColumn: Indicateurs.indicateur
+	toColumn: ListeIndicateurs.code
+
+relationship acc12f04-1d12-5ba8-91db-e8248785fc30
+	fromColumn: Alertes.pays
+	toColumn: Pays.pays
+
+relationship 4b61f9cd-e2de-5621-ad00-7bba6280fe64
+	fromColumn: Alertes.indicateur
+	toColumn: ListeIndicateurs.code
+

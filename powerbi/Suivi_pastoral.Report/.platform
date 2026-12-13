@@ -1,0 +1,11 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/gitIntegration/platformProperties/2.0.0/schema.json",
+  "metadata": {
+    "type": "Report",
+    "displayName": "Suivi_pastoral"
+  },
+  "config": {
+    "version": "2.0",
+    "logicalId": "1a090956-c40a-53ad-b954-4af33a7f2c8f"
+  }
+}

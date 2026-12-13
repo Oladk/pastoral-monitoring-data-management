@@ -1,0 +1,61 @@
+table Alertes
+
+	column pays
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pays
+
+	column indicateur
+		dataType: string
+		summarizeBy: none
+		sourceColumn: indicateur
+		isHidden
+
+	column valeur
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: valeur
+
+	column sites
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sites
+
+	column valeur_habituelle
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: valeur_habituelle
+
+	column annees_de_reference
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: annees_de_reference
+		isHidden
+
+	column ecart_points
+		dataType: double
+		formatString: 0.0
+		summarizeBy: none
+		sourceColumn: ecart_points
+
+	column alerte
+		dataType: boolean
+		summarizeBy: none
+		sourceColumn: alerte
+		isHidden
+
+	partition Alertes = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "alertes_2026_11.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"pays", type text}, {"indicateur", type text}, {"valeur", type number}, {"sites", Int64.Type}, {"valeur_habituelle", type number}, {"annees_de_reference", Int64.Type}, {"ecart_points", type number}, {"alerte", type logical}}, "en-US"),
+				    Resultat = Table.SelectRows(Types, each [alerte] = true)
+				in
+				    Resultat
+

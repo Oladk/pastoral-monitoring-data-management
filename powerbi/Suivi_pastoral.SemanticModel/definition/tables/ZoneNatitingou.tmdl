@@ -1,0 +1,31 @@
+table ZoneNatitingou
+
+	column annee
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: annee
+
+	column sites_repondants
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: sites_repondants
+
+	column annee_texte
+		dataType: string
+		summarizeBy: none
+		sourceColumn: annee_texte
+		sortByColumn: annee
+
+	partition ZoneNatitingou = m
+		mode: import
+		source =
+				let
+				    Source = Csv.Document(File.Contents(DossierDonnees & "zone_natitingou_sites_par_an.csv"), [Delimiter = ",", Encoding = 65001, QuoteStyle = QuoteStyle.Csv]),
+				    Entetes = Table.PromoteHeaders(Source, [PromoteAllScalars = true]),
+				    Types = Table.TransformColumnTypes(Entetes, {{"annee", Int64.Type}, {"sites_repondants", Int64.Type}}, "en-US"),
+				    Resultat = Table.AddColumn(Types, "annee_texte", each Text.From([annee]), type text)
+				in
+				    Resultat
+

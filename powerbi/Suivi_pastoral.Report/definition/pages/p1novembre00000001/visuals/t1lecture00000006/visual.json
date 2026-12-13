@@ -1,0 +1,37 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
+  "name": "t1lecture00000006",
+  "position": {
+    "x": 16,
+    "y": 530,
+    "z": 1,
+    "height": 140,
+    "width": 760,
+    "tabOrder": 1
+  },
+  "visual": {
+    "visualType": "textbox",
+    "objects": {
+      "general": [
+        {
+          "properties": {
+            "paragraphs": [
+              {
+                "textRuns": [
+                  {
+                    "value": "Lecture : au Niger, 48 % des sites signalent un pâturage insuffisant, contre 10 % d'habitude en novembre. La hausse commence en septembre 2026 et touche toutes les régions du pays. Les données ne disent pas pourquoi : c'est un signal à vérifier avec les équipes sur place, pas une conclusion.",
+                    "textStyle": {
+                      "fontSize": "11pt",
+                      "fontWeight": "normal",
+                      "color": "#262626"
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

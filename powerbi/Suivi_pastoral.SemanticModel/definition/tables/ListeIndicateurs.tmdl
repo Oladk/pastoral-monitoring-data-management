@@ -1,0 +1,31 @@
+table ListeIndicateurs
+
+	column code
+		dataType: string
+		summarizeBy: none
+		sourceColumn: code
+		isHidden
+		isKey
+
+	column libelle
+		dataType: string
+		summarizeBy: none
+		sourceColumn: libelle
+		sortByColumn: ordre
+
+	column ordre
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: ordre
+		isHidden
+
+	partition ListeIndicateurs = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [code = text, libelle = text, ordre = Int64.Type],
+				        {{"part_paturage_insuffisant", "Pâturage insuffisant (% des sites)", 1}, {"part_eau_insuffisante", "Eau insuffisante (% des sites)", 2}, {"part_conflit", "Conflit (% des sites)", 3}, {"part_insecurite", "Insécurité (% des sites)", 4}, {"part_mouvement_inhabituel", "Mouvements inhabituels (% des sites)", 5}, {"part_maladie", "Maladie animale suspecte (% des sites)", 6}, {"part_marche_inaccessible", "Marché inaccessible (% des sites)", 7}, {"taux_reponse", "Taux de réponse des sites (%)", 8}, {"kg_mil_pour_un_belier", "Kilos de mil pour un bélier", 9}})
+				in
+				    Source
+

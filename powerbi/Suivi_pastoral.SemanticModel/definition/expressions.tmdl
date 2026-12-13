@@ -1,0 +1,4 @@
+expression DossierDonnees = "D:\Projets\04_Career\PORTFOLIO_REPOS\pastoral-monitoring-data-management\data\04_resultats\" meta [IsParameterQuery=true, Type="Text", IsParameterQueryRequired=true]
+	lineageTag: 3a1a87f7-ecc7-5be5-948c-a5a7bfc84d60
+
+	annotation PBI_ResultType = Text

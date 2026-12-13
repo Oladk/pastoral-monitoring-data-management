@@ -1,0 +1,16 @@
+table Pays
+
+	column pays
+		dataType: string
+		summarizeBy: none
+		sourceColumn: pays
+		isKey
+
+	partition Pays = m
+		mode: import
+		source =
+				let
+				    Source = #table(type table [pays = text], {{"Burkina Faso"}, {"Côte d'Ivoire"}, {"Mali"}, {"Mauritanie"}, {"Niger"}, {"Sénégal"}})
+				in
+				    Source
+
