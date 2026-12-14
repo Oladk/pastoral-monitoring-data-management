@@ -5,6 +5,7 @@
 Un réseau de sites sentinelles envoie chaque semaine, par téléphone, l'état du pâturage, de l'eau, de la santé animale, de la sécurité et des marchés autour de chaque site. Le projet reprend toute la chaîne d'un dispositif de suivi : formulaire de collecte bilingue, nettoyage et contrôles, base de données, indicateurs calculés en SQL, alertes, tableau de suivi Excel, rapport Power BI, protection des données et formation des collecteurs.
 
 **Livrables :**
+- [présentation des alertes de novembre 2026](livrables/Suivi_pastoral_alerte_novembre_2026.pdf) ([PowerPoint](livrables/Suivi_pastoral_alerte_novembre_2026.pptx)) et [note d'une page](livrables/Note_suivi_pastoral_novembre_2026.pdf), produites par les scripts 08 et 09 ;
 - [formulaire de collecte XLSForm](formulaire/suivi_pastoral_hebdomadaire.xlsx), français et anglais, pour KoboToolbox ou ODK ;
 - [tableau de suivi Excel](livrables/Tableau_de_suivi_indicateurs.xlsx) (choisir un pays et un mois, alertes par formules, tableau croisé dynamique ; feuilles séparées pour l'extrait des données brutes, les données nettoyées et les indicateurs calculés) ;
 - [rapport Power BI](powerbi/Suivi_pastoral.pbix) (2 pages, [page du mois](powerbi/captures/page1_novembre_2026.png), [suivi d'un indicateur](powerbi/captures/page2_indicateur_dans_le_temps.png)) ; le dossier `powerbi/` contient aussi la version projet (.pbip) régénérée par le script 07 ;
@@ -19,7 +20,7 @@ Un réseau de sites sentinelles envoie chaque semaine, par téléphone, l'état 
 | Une ligne du fichier n'est pas un questionnaire : c'est un jour de réponses d'un site | 48 593 lignes, 438 sites, 6 pays, septembre 2016 au 10 décembre 2026 ; ramenées à 13 194 sites-mois pour ne compter chaque site qu'une fois par mois |
 | Les règles mensuelles d'ACF ont été retrouvées et reproduites | 0 écart sur 6 variables (conflit, insécurité, maladie, mouvements, prix du bélier, prix du mil) ; 2 écarts voulus et expliqués (marché, pâturage) |
 | Cinq alertes en novembre 2026, la plus forte au Niger | 48 % des sites nigériens signalent un pâturage insuffisant, contre 10 % d'habitude en novembre ; sur les mêmes 16 sites, 0 % en novembre 2025 et 44 % en novembre 2026 |
-| La hausse nigérienne n'est pas un effet du réseau | Elle commence en septembre 2026 (25 %), atteint 48 % en octobre et touche toutes les régions ; la cause n'est pas dans les données : c'est un signal à vérifier sur place |
+| La hausse nigérienne n'est pas un effet du réseau | Elle se détache en octobre 2026 (48 %, contre 21 % au plus les années précédentes) et se confirme en novembre ; elle est la plus nette à Agadez et Diffa (6 sites sur 6). La cause n'est pas dans les données : c'est un signal à vérifier sur place |
 | Autour de Natitingou, la couverture s'est effondrée | Sites à moins de 300 km ayant répondu : 29 en 2022, 7 en 2026 ; un projet dans cette zone doit organiser sa propre collecte |
 
 Chaque chiffre sort d'un notebook exécuté ; les tables de résultats sont dans `data/04_resultats/`.

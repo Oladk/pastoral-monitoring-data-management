@@ -7,3 +7,5 @@ data/01_brut/
 powerbi/**/.pbi/cache.abf
 powerbi/**/.pbi/localSettings.json
 ~$*
+# Outil du support PowerPoint
+scripts/support/node_modules/
