@@ -303,7 +303,7 @@ visuel(p1, "x1alertes00000005", 16, 218, 760, 300, "tableEx",
                                                   champ("Alertes", "sites", libelle="Sites")]}},
         "sortDefinition": tri("Alertes", "ecart_points")},
        {**TABLEAU, "columnWidth": [{"properties": {"value": lit("250D")}, "selector": {"metadata": "ListeIndicateurs.libelle"}}]},
-       titre("Les alertes de novembre 2026", "Valeur habituelle : moyenne des mois de novembre 2023 à 2025 (Mali : 2024 et 2025, aucune réponse en novembre 2023)"))
+       titre("Les alertes de novembre 2026", "Valeur habituelle : novembre 2023 à 2025 (Mali : 2024 et 2025)"))
 texte(p1, "t1lecture00000006", 16, 530, 760, 140,
       ["Lecture : au Niger, 48 % des sites signalent un pâturage insuffisant, contre 10 % d'habitude en novembre. "
        "La hausse se détache en octobre 2026 ; elle est la plus nette à Agadez et à Diffa. Les données ne disent pas pourquoi : "

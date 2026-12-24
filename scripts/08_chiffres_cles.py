@@ -116,6 +116,35 @@ maj = (rep.groupby(["pays", "mois", "code_site"]).insuffisant.mean().dropna() > 
 c["niger_majorite_jours_2026"] = maj["Niger", "2026-11"]
 c["mali_majorite_jours_ecart"] = maj["Mali", "2026-11"] - maj["Mali"].reindex(["2023-11", "2024-11", "2025-11"]).mean()
 
+# Les cinq alertes avec la règle dure : le problème doit être signalé la majorité des jours de réponse
+rep["eau_insuffisante"] = rep.eau.map({"Insuffisante": 1.0, "Tres insuffisante": 1.0, "Moyenne": 0.0, "Suffisante": 0.0, "Tres suffisante": 0.0})
+rep["maladie_oui"] = rep.maladie.map({"Oui": 1.0, "Non": 0.0})
+colonne_brute = {"part_paturage_insuffisant": "insuffisant", "part_eau_insuffisante": "eau_insuffisante", "part_maladie": "maladie_oui"}
+dure = []
+for a in al.itertuples():
+    parts = (rep[rep.pays == a.pays].groupby(["mois", "code_site"])[colonne_brute[a.indicateur]].mean().dropna() > 0.5).groupby("mois").mean() * 100
+    habituel = parts.reindex(["2023-11", "2024-11", "2025-11"]).mean()
+    dure.append({"pays": a.pays, "indicateur": a.indicateur, "valeur": parts["2026-11"], "valeur_habituelle": habituel,
+                 "ecart_points": parts["2026-11"] - habituel, "alerte": parts["2026-11"] - habituel >= 15})
+dure = pd.DataFrame(dure).sort_values("ecart_points", ascending=False)
+dure.round(1).to_csv(RES / "alertes_2026_11_regle_dure.csv", index=False)
+c["alertes_qui_tiennent_regle_dure"] = int(dure.alerte.sum())
+
+# Seuil de prix : moyenne du même mois sur les 3 années précédentes, car un seuil fixe de 246 kg aurait sonné presque tout le temps
+kg_mois = ind[ind.pays == "Niger"].set_index(["annee", "m"]).kg_mil_pour_un_belier
+fixe = kg_mois[kg_mois.index.get_level_values(0).isin([2023, 2024, 2025])]
+c["niger_kg_mil_mois_sous_seuil_fixe"], c["niger_kg_mil_mois_2023_2025"] = int((fixe < c["niger_kg_mil_habituel"]).sum()), len(fixe)
+c["niger_kg_mil_seuil_decembre"] = sum(kg_mois[a, 12] for a in (2023, 2024, 2025)) / 3
+nov_bouc = rep[(rep.pays == "Niger") & (rep.mois == "2023-11")].groupby("code_site")[["prix_bouc", "prix_mil_kg"]].median()
+nov_bouc = (nov_bouc.prix_bouc / nov_bouc.prix_mil_kg).dropna()
+c["niger_bouc_sites_2023"], c["niger_bouc_moins_de_90_kg_2023"] = len(nov_bouc), int((nov_bouc < 90).sum())
+
+# Avec le résumé mensuel d'ACF (la réponse la plus fréquente du mois), que vaut l'alerte du Niger ?
+acf = pd.read_excel(ROOT / "data" / "01_brut" / "ACF_Pastoral_Sentinels_Monthly.xlsx", usecols=["adm0_name", "Date_debut_periode", "Paturage_dispo"])
+acf = acf[(acf.adm0_name == "Niger") & ((acf.Date_debut_periode == "01/11/2026"))].Paturage_dispo.dropna()
+acf = acf[acf != "Je ne sais pas"]
+c["niger_novembre_part_fichier_acf"], c["niger_novembre_sites_fichier_acf"] = acf.isin(["Insuffisante", "Tres insuffisante"]).mean(), len(acf)
+
 # Règle d'alerte rejouée sur tout le passé (décembre 2026 exclu, mois incomplet) : combien de fois sonne-t-elle ?
 long = pd.read_csv(RES / "indicateurs_long.csv")
 long = long[long.indicateur.str.startswith("part_") & (long.mois < "2026-12")]

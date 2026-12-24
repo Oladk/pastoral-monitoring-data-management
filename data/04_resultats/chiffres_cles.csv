@@ -62,6 +62,14 @@ niger_mouvement_arrivees,7.0
 niger_mouvement_departs,5.0
 niger_majorite_jours_2026,0.2903225806451613
 mali_majorite_jours_ecart,0.14495073891625618
+alertes_qui_tiennent_regle_dure,2.0
+niger_kg_mil_mois_sous_seuil_fixe,31.0
+niger_kg_mil_mois_2023_2025,36.0
+niger_kg_mil_seuil_decembre,252.33333333333334
+niger_bouc_sites_2023,22.0
+niger_bouc_moins_de_90_kg_2023,13.0
+niger_novembre_part_fichier_acf,0.41935483870967744
+niger_novembre_sites_fichier_acf,31.0
 regle_cas,2042.0
 regle_alertes,194.0
 regle_alertes_par_mois,2.2298850574712645

@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.16.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/visualContainer/2.4.0/schema.json",
   "name": "x1alertes00000005",
   "position": {
     "x": 16,
@@ -127,6 +127,7 @@
         "isDefaultSort": true
       }
     },
+    "drillFilterOtherVisuals": true,
     "objects": {
       "total": [
         {
@@ -299,7 +300,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Valeur habituelle : moyenne des mois de novembre 2023 à 2025 (Mali : 2024 et 2025, aucune réponse en novembre 2023)'"
+                  "Value": "'Valeur habituelle : novembre 2023 à 2025 (Mali : 2024 et 2025)'"
                 }
               }
             },
@@ -324,95 +325,6 @@
           }
         }
       ]
-    },
-    "drillFilterOtherVisuals": true
-  },
-  "filterConfig": {
-    "filters": [
-      {
-        "name": "4ed19c09d0b384ce716b",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Alertes"
-              }
-            },
-            "Property": "pays"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "ece681817aee720d4629",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "ListeIndicateurs"
-              }
-            },
-            "Property": "libelle"
-          }
-        },
-        "type": "Categorical"
-      },
-      {
-        "name": "8db3e7332810be062183",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Alertes"
-              }
-            },
-            "Property": "valeur"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "accd23b0a306929748e0",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Alertes"
-              }
-            },
-            "Property": "valeur_habituelle"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "acf8b51d2d23b39a76da",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Alertes"
-              }
-            },
-            "Property": "ecart_points"
-          }
-        },
-        "type": "Advanced"
-      },
-      {
-        "name": "6bc1ca70c10a505d1580",
-        "field": {
-          "Column": {
-            "Expression": {
-              "SourceRef": {
-                "Entity": "Alertes"
-              }
-            },
-            "Property": "sites"
-          }
-        },
-        "type": "Advanced"
-      }
-    ]
+    }
   }
 }

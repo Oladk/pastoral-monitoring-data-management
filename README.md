@@ -24,14 +24,15 @@ Un réseau de sites sentinelles envoie chaque semaine, par téléphone, l'état 
 | Une ligne du fichier n'est pas un questionnaire : c'est un jour de réponses d'un site | 48 593 lignes, 438 sites, 6 pays, septembre 2016 au 10 décembre 2026 ; ramenées à 13 194 sites-mois pour ne compter chaque site qu'une fois par mois |
 | Les règles mensuelles d'ACF ont été retrouvées et reproduites | 0 écart sur 6 variables (conflit, insécurité, maladie, mouvements, prix du bélier, prix du mil) ; 2 écarts voulus et expliqués (marché, pâturage) |
 | Cinq alertes en novembre 2026, la plus forte au Niger | 48 % des sites nigériens signalent un pâturage insuffisant, contre 10 % d'habitude en novembre ; sur les mêmes 16 sites, 0 % en novembre 2025 et 44 % en novembre 2026 |
-| La hausse nigérienne n'est pas un effet du réseau | Elle se détache en octobre 2026 (48 %, contre 21 % au plus les années précédentes) et se confirme en novembre ; elle est la plus nette à Agadez et Diffa (6 sites sur 6). La cause n'est pas dans ces données ; dès septembre, [AGRHYMET](https://agrhymet.cilss.int/wp-content/uploads/2026/09/Note_speciale_information_pastorale.pdf) signalait un fort déficit d'herbe dans ces deux régions |
-| Le marché tient encore au Niger | Un bélier achète 319 kg de mil en novembre 2026, contre 246 kg en moyenne de 2023 à 2025 (26 sites). Mais dans 7 sites sur 27, un bouc en achète moins de 90 kg |
+| La hausse nigérienne n'est pas un effet du réseau | Elle se détache en octobre 2026 (48 %, contre 21 % au plus les années précédentes) et se confirme en novembre ; elle est la plus nette à Agadez et Diffa (6 sites sur 6). La cause n'est pas dans ces données ; dès septembre, [AGRHYMET](https://agrhymet.cilss.int/wp-content/uploads/2026/09/Note_speciale_information_pastorale.pdf) signalait un fort déficit d'herbe à Agadez, Diffa, Tahoua et Zinder (situation au 20 août, page 4) |
+| Le marché tient encore au Niger | Un bélier achète 319 kg de mil en novembre 2026, contre 246 kg en moyenne de 2023 à 2025 (26 sites). Dans 7 sites sur 27, un bouc en achète moins de 90 kg ; en novembre 2023, c'était 13 sites sur 22 |
 | Des troupeaux bougent, sans direction claire | 11 sites sur 30 au Niger : 7 signalent des arrivées, 5 des départs |
-| L'alerte du Niger tient avec une règle plus dure, celle du Mali est fragile | À la majorité des jours de réponse, le Niger est à 29 % (4 % d'habitude) ; au Mali, l'écart tombe à 14,5 points, juste sous le seuil |
+| Avec une règle plus dure, deux alertes sur cinq tiennent | Si le problème doit être signalé la majorité des jours de réponse : pâturage au Niger 29 % (4 % d'habitude) et en Mauritanie 22 % (4 %). Les trois autres passent sous le seuil de 15 points : Mali 14,5, maladies au Sénégal 9,3, eau au Niger 6,9 ([table](data/04_resultats/alertes_2026_11_regle_dure.csv)) |
+| Le fichier mensuel d'ACF dit la même chose, un peu moins fort | ACF garde la réponse la plus fréquente du mois : 42 % des sites nigériens en pâturage insuffisant, contre 48 % avec notre règle (au moins un signalement) |
 | La règle d'alerte sonne souvent | Rejouée sur tout le passé : 194 alertes sur 2 042 cas (9,5 %), environ 2 par mois. Cinq alertes, c'est plus que la moyenne, pas un record (10 en février 2024) |
 | Autour de Natitingou (nord du Bénin), la couverture s'est effondrée | Sites à moins de 300 km ayant répondu : 29 en 2022, 7 en 2026 ; un projet dans cette zone doit organiser sa propre collecte |
 
-Chaque chiffre sort d'un notebook exécuté ; les tables de résultats sont dans `data/04_resultats/`.
+Chaque chiffre sort d'un notebook exécuté ou du script 08 ; les tables de résultats sont dans `data/04_resultats/`.
 
 ## Les étapes du projet
 

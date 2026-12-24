@@ -1,0 +1,6 @@
+pays,indicateur,valeur,valeur_habituelle,ecart_points,alerte
+Niger,part_paturage_insuffisant,29.0,4.2,24.9,True
+Mauritanie,part_paturage_insuffisant,21.6,4.4,17.2,True
+Mali,part_paturage_insuffisant,24.1,9.6,14.5,False
+Sénégal,part_maladie,17.1,7.9,9.3,False
+Niger,part_eau_insuffisante,12.9,6.0,6.9,False
