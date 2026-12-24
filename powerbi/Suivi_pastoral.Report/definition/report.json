@@ -1,5 +1,5 @@
 {
-  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.4.0/schema.json",
+  "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/report/3.5.0/schema.json",
   "themeCollection": {
     "baseTheme": {
       "name": "Fluent2-CY26SU11",
@@ -27,10 +27,12 @@
   "settings": {
     "useStylableVisualContainerHeader": true,
     "exportDataMode": "AllowSummarized",
+    "defaultFilterActionIsDataFilter": true,
     "defaultDrillFilterOtherVisuals": true,
     "allowChangeFilterTypes": true,
-    "defaultFilterActionIsDataFilter": true,
     "useEnhancedTooltips": true,
-    "useDefaultAggregateDisplayName": true
-  }
+    "useDefaultAggregateDisplayName": true,
+    "locale": "fr-FR"
+  },
+  "linguisticSchemaSyncVersion": 2
 }

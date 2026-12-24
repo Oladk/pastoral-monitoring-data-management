@@ -1,52 +1,61 @@
 table Alertes
+	lineageTag: c3073d19-bc6e-40f0-9139-abc93369dc86
 
 	column pays
 		dataType: string
+		lineageTag: a433233c-7653-45b4-9b8d-966762b58b9d
 		summarizeBy: none
 		sourceColumn: pays
 
 	column indicateur
 		dataType: string
+		isHidden
+		lineageTag: 4822f46d-d959-4324-837d-919ce532bca8
 		summarizeBy: none
 		sourceColumn: indicateur
-		isHidden
 
 	column valeur
 		dataType: double
 		formatString: 0.0
+		lineageTag: 456fe0de-e6d1-41b5-b9bf-3bf67549af5a
 		summarizeBy: none
 		sourceColumn: valeur
 
 	column sites
 		dataType: int64
 		formatString: 0
+		lineageTag: 54bcfab4-9776-4594-b9ef-723c5fc217a8
 		summarizeBy: none
 		sourceColumn: sites
 
 	column valeur_habituelle
 		dataType: double
 		formatString: 0.0
+		lineageTag: c1146160-19c1-4cfa-a8ab-69c7e76da453
 		summarizeBy: none
 		sourceColumn: valeur_habituelle
 
 	column annees_de_reference
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: f4f365ce-8143-4fc4-8c62-6a53aa312264
 		summarizeBy: none
 		sourceColumn: annees_de_reference
-		isHidden
 
 	column ecart_points
 		dataType: double
 		formatString: 0.0
+		lineageTag: c3b96c9e-a886-400c-8a7f-e930063b3bd6
 		summarizeBy: none
 		sourceColumn: ecart_points
 
 	column alerte
 		dataType: boolean
+		isHidden
+		lineageTag: 0a61d632-d3d1-4805-93ff-f3d9fd04437e
 		summarizeBy: none
 		sourceColumn: alerte
-		isHidden
 
 	partition Alertes = m
 		mode: import

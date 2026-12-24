@@ -7,7 +7,7 @@
  "slides": [
   {
    "type": "title",
-   "title": "Suivi pastoral : en novembre 2026, le pâturage manque au Niger comme jamais à cette saison depuis le début du suivi",
+   "title": "Suivi pastoral, novembre 2026 : au Niger, le pâturage manque, mais le bétail garde sa valeur",
    "subtitle": "De la réponse brute d'un site à l'alerte du mois : 438 sites sentinelles dans 6 pays d'Afrique de l'Ouest",
    "note": "Étude personnelle sur les données publiques d'Action contre la Faim, non commandée ni validée par ACF. Ronald Oladé Dossou-Kohi, décembre 2026."
   },
@@ -32,11 +32,11 @@
     },
     {
      "value": "29 → 7",
-     "label": "sites ayant répondu dans l'est du Burkina Faso et le sud-ouest du Niger, de 2022 à 2026",
+     "label": "sites ayant répondu dans l'est du Burkina Faso et le sud-ouest du Niger (sites à moins de 300 km de Natitingou, au Bénin), de 2022 à 2026",
      "tone": "nuit"
     }
    ],
-   "takeaway": "Le signal du Niger est à vérifier sur place. Dans l'est du Burkina Faso et le sud-ouest du Niger, le réseau ne suffit plus : un projet dans cette zone doit organiser sa propre collecte. Les parts sont des parts de sites, pas d'éleveurs ni de surface."
+   "takeaway": "Un bélier achète encore 319 kg de mil, contre 246 kg d'habitude : c'est le moment de vérifier et d'agir, avant une baisse des prix du bétail. Dans l'est du Burkina Faso et le sud-ouest du Niger, le réseau ne suffit plus : un projet dans cette zone doit organiser sa propre collecte. Les parts sont des parts de sites, pas d'éleveurs ni de surface."
   },
   {
    "type": "process",
@@ -150,8 +150,9 @@
    "heading": "Ce qu'il faut retenir",
    "bullets": [
     "Niger : 48 % des sites (15 sites sur 31) signalent un pâturage insuffisant, 10 % d'habitude.",
-    "Le pâturage manque aussi au Mali et en Mauritanie ; la maladie animale monte au Sénégal.",
-    "Au Niger, les mouvements inhabituels montent aussi (37 % contre 23 %, sous le seuil) : la transhumance vers les zones d'accueil du sud peut arriver plus tôt. À vérifier avec les relais."
+    "Le pâturage manque aussi au Mali et en Mauritanie.",
+    "Au Niger, 11 sites sur 30 signalent des mouvements inhabituels : 7 des arrivées, 5 des départs.",
+    "Le marché tient encore : un bélier achète 319 kg de mil, contre 246 kg d'habitude."
    ],
    "source": "Source : Action contre la Faim, sites sentinelles pastoraux (HDX, CC BY-IGO), septembre 2016 au 10 décembre 2026 ; calculs de l'auteur. Part des sites qui signalent le problème dans le mois. Alerte : 15 points au-dessus de la moyenne du même mois sur 3 ans, et au moins 10 sites qui répondent. Mali : moyenne sur 2 ans."
   },
@@ -232,10 +233,10 @@
    },
    "heading": "Ce qu'il faut retenir",
    "bullets": [
-    "Jusqu'en août, 2026 ne dépasse pas les années passées ; septembre à peine (25 % contre 22 %).",
+    "Jusqu'en septembre, 2026 ressemble aux années passées.",
     "Octobre 2026 : 48 %, contre 21 % au plus depuis 2019. Novembre : 48 % ; le précédent record était 29 % en 2023.",
     "Mêmes sites (13 à 22 selon l'année) : 44 % à 60 % en octobre et novembre 2026, 35 % au plus avant. Ce n'est pas un effet du réseau.",
-    "La cause n'est pas dans les données : c'est à vérifier sur place."
+    "Dès septembre, AGRHYMET (centre régional du climat) signalait un fort déficit d'herbe à Agadez et Diffa."
    ],
    "source": "Source : Action contre la Faim, sites sentinelles pastoraux (HDX, CC BY-IGO), septembre 2016 au 10 décembre 2026 ; calculs de l'auteur. Tout le réseau nigérien : 15 à 70 sites selon le mois."
   },
@@ -305,10 +306,10 @@
      "Compte rendu écrit : alerte confirmée ou levée"
     ],
     [
-     "2. Suivre l'arrivée de troupeaux venus du Niger dans les zones d'accueil du sud, avec les relais",
-     "Équipes de terrain",
+     "2. Suivre chaque semaine le prix du bétail et du mil à Agadez et Diffa, et prévenir si un bélier achète moins de 246 kg de mil",
+     "Équipe Niger",
      "Dès maintenant",
-     "Troupeaux signalés par mois, comparés à 2025"
+     "Kilos de mil achetés par un bélier"
     ],
     [
      "3. Partager les 5 alertes de novembre avec les équipes pays, avec le tableau de suivi",
@@ -340,18 +341,18 @@
      "text": "Limites",
      "bold": true
     },
-    "Six pays seulement, tous sahéliens : la méthode se transpose à d'autres pays, les résultats non.",
+    "Six pays, aucun site au Bénin ni au Togo : la méthode se transpose à d'autres pays, les résultats non.",
     "Petits nombres : 48 % au Niger, c'est 15 sites sur 31 (intervalle de confiance de 32 % à 65 %).",
     "Réponses déclaratives : « pâturage insuffisant » est le jugement d'un collecteur.",
-    "Environ 10 % des prix bruts n'ont pas de valeur décodée par ACF, et la règle n'est pas publiée.",
-    "Formulaire non testé sur le terrain : il passe la conversion sans erreur, mais n'a pas été chargé sur un serveur.",
+    "Un seul signalement suffit à compter un site. Avec une règle plus dure, le Niger reste en alerte, le Mali non.",
+    "La règle d'alerte sonne souvent : 194 fois sur 2 042 cas passés (9,5 %).",
+    "Formulaire converti sans erreur, mais non testé sur le terrain.",
     {
      "text": "Prochaines étapes",
      "bold": true
     },
     "Croiser l'alerte du Niger avec la pluie et la végétation observées par satellite.",
     "Suivre décembre 2026 : 48 % au 10 décembre, chiffre partiel.",
-    "Écrire des repères communs (photos, exemples) pour juger un pâturage « insuffisant ».",
     "Tester le formulaire avec quelques collecteurs avant tout déploiement."
    ],
    "source": "Source : Action contre la Faim, sites sentinelles pastoraux (HDX, CC BY-IGO), septembre 2016 au 10 décembre 2026 ; calculs de l'auteur."

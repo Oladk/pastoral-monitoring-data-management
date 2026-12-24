@@ -4,7 +4,10 @@ Le formulaire reprend les questions du réseau sentinelle qui servent aux indica
 avec trois améliorations tirées des contrôles du notebook 03 :
 - un type de mouvement ne peut être donné que si un mouvement inhabituel est signalé ;
 - un prix ne peut pas valoir 0 (le « 0 » servait à la fois de « je ne sais pas » et d'erreur) ;
-- le commentaire refuse les suites de 8 chiffres ou plus (numéros de téléphone).
+- le commentaire refuse 8 chiffres ou plus, même séparés par un espace, un point ou un tiret (numéros de
+  téléphone). ODK Collect compare la règle au texte entier : elle commence et finit donc par [\\s\\S]* ;
+- « Je ne sais pas » est proposé partout, pour ne pas forcer une réponse fausse ;
+- le prix est demandé même si le marché est fermé : c'est là que l'information manque le plus.
 
 La liste des pays, régions et sites vient de la table `sites` de la base : il n'existe
 qu'une liste de référence. Le formulaire est ensuite converti en XForm par pyxform, l'outil
@@ -70,34 +73,32 @@ SURVEY = [
 
     ("begin_group", "sante", "Santé des animaux", "Animal health", {"relevant": OK}),
     ("select_one etat", "etat_gros_ruminants", "État d'embonpoint des bovins et autres gros ruminants", "Body condition of cattle and other large ruminants", {"required": "yes"}),
-    ("select_one oui_non", "maladie", "Des cas suspects de maladie ont-ils été rapportés ?", "Have suspected disease cases been reported?", {"required": "yes"}),
+    ("select_one oui_non_nsp", "maladie", "Des cas suspects de maladie ont-ils été rapportés ?", "Have suspected disease cases been reported?", {"required": "yes"}),
     ("select_multiple maladie_type", "maladie_type", "Quelles maladies sont suspectées ?", "Which diseases are suspected?",
      {"relevant": "${maladie} = 'oui'", "required": "yes",
       "constraint": "not(selected(., 'nsp') and count-selected(.) > 1)",
       "constraint_message": ("« Je ne sais pas » ne peut pas être choisi avec une maladie.", "\"Don't know\" cannot be selected together with a disease.")}),
-    ("select_one oui_non", "mortalite_importante", "Y a-t-il un nombre important d'animaux morts ?", "Is there a large number of dead animals?", {"required": "yes"}),
+    ("select_one oui_non_nsp", "mortalite_importante", "Y a-t-il un nombre important d'animaux morts ?", "Is there a large number of dead animals?", {"required": "yes"}),
     ("end_group", "", "", "", {}),
 
     ("begin_group", "securite", "Sécurité et mouvements", "Security and movements", {"relevant": OK}),
-    ("select_one oui_non", "conflit", "Y a-t-il des conflits liés aux animaux dans votre zone ?", "Are there livestock-related conflicts in your area?", {"required": "yes"}),
+    ("select_one oui_non_nsp", "conflit", "Y a-t-il des conflits liés aux animaux dans votre zone ?", "Are there livestock-related conflicts in your area?", {"required": "yes"}),
     ("select_one cause_conflit", "conflit_cause", "Quelle est la cause principale du conflit ?", "What is the main cause of the conflict?",
      {"relevant": "${conflit} = 'oui'", "required": "yes"}),
-    ("select_one oui_non", "insecurite", "Des problèmes d'insécurité ont-ils été rapportés ?", "Have security problems been reported?", {"required": "yes"}),
-    ("select_one oui_non", "mouvement_inhabituel", "Avez-vous remarqué des mouvements inhabituels de troupeaux ?", "Have you noticed unusual herd movements?", {"required": "yes"}),
+    ("select_one oui_non_nsp", "insecurite", "Des problèmes d'insécurité ont-ils été rapportés ?", "Have security problems been reported?", {"required": "yes"}),
+    ("select_one oui_non_nsp", "mouvement_inhabituel", "Avez-vous remarqué des mouvements inhabituels de troupeaux ?", "Have you noticed unusual herd movements?", {"required": "yes"}),
     ("select_one type_mouvement", "type_mouvement", "De quel mouvement s'agit-il ?", "What kind of movement?",
      {"relevant": "${mouvement_inhabituel} = 'oui'", "required": "yes"}),
     ("end_group", "", "", "", {}),
 
     ("begin_group", "marche", "Marché", "Market", {"relevant": OK}),
-    ("select_one oui_non", "marche_accessible", "Le marché principal est-il ouvert et accessible ?", "Is the main market open and accessible?", {"required": "yes"}),
+    ("select_one oui_non_nsp", "marche_accessible", "Le marché principal est-il ouvert et accessible ?", "Is the main market open and accessible?", {"required": "yes"}),
     ("integer", "prix_belier", "Prix d'un bélier de 1 à 2 ans au marché principal (${monnaie})", "Price of a 1 to 2 year old ram at the main market (${monnaie})",
-     {"relevant": "${marche_accessible} = 'oui'",
-      "hint": ("Laissez vide si vous ne connaissez pas le prix. N'écrivez jamais 0.", "Leave empty if you do not know the price. Never enter 0."),
+     {"hint": ("Laissez vide si vous ne connaissez pas le prix. N'écrivez jamais 0.", "Leave empty if you do not know the price. Never enter 0."),
       "constraint": "if(${monnaie} = 'FCFA', . >= 10000 and . <= 300000, . >= 1000 and . <= 30000)",
       "constraint_message": ("Prix hors des limites habituelles : vérifiez le montant et la monnaie.", "Price outside usual limits: check the amount and the currency.")}),
     ("integer", "prix_mil_kg", "Prix d'un kilo de mil (${monnaie})", "Price of one kilo of millet (${monnaie})",
-     {"relevant": "${marche_accessible} = 'oui'",
-      "hint": ("Prix d'un kilo, pas d'un sac. Laissez vide si vous ne savez pas.", "Price of one kilo, not of a bag. Leave empty if you do not know."),
+     {"hint": ("Prix d'un kilo, pas d'un sac. Laissez vide si vous ne savez pas.", "Price of one kilo, not of a bag. Leave empty if you do not know."),
       "constraint": "if(${monnaie} = 'FCFA', . >= 50 and . <= 1500, . >= 5 and . <= 150)",
       "constraint_message": ("Prix hors des limites habituelles : s'agit-il bien d'un kilo ?", "Price outside usual limits: is it really one kilo?")}),
     ("calculate", "kg_mil_pour_un_belier", "", "",
@@ -111,12 +112,13 @@ SURVEY = [
     ("text", "commentaire", "Autre information utile (facultatif)", "Other useful information (optional)",
      {"relevant": OK,
       "hint": ("N'écrivez ni nom ni numéro de téléphone.", "Do not write any name or phone number."),
-      "constraint": "not(regex(., '[0-9]{8,}'))",
+      "constraint": r"not(regex(., '[\s\S]*([0-9][ .\-]?){8,}[\s\S]*'))",
       "constraint_message": ("Le commentaire ne doit pas contenir de numéro de téléphone.", "The comment must not contain a phone number.")}),
 ]
 
 CHOIX = [
     ("oui_non", "oui", "Oui", "Yes"), ("oui_non", "non", "Non", "No"),
+    ("oui_non_nsp", "oui", "Oui", "Yes"), ("oui_non_nsp", "non", "Non", "No"), ("oui_non_nsp", "nsp", "Je ne sais pas", "Don't know"),
     *[("niveau", n, fr, en) for n, fr, en in [
         ("tres_insuffisante", "Très insuffisante", "Very insufficient"), ("insuffisante", "Insuffisante", "Insufficient"),
         ("moyenne", "Moyenne", "Average"), ("suffisante", "Suffisante", "Sufficient"),
@@ -127,7 +129,7 @@ CHOIX = [
         ("nsp", "Je ne sais pas", "Don't know")]],
     *[("etat", n, fr, en) for n, fr, en in [
         ("critique", "Critique", "Critical"), ("mediocre", "Médiocre", "Poor"),
-        ("passable", "Passable", "Fair"), ("bon", "Bon", "Good")]],
+        ("passable", "Passable", "Fair"), ("bon", "Bon", "Good"), ("nsp", "Je ne sais pas", "Don't know")]],
     *[("maladie_type", n, fr, en) for n, fr, en in [
         ("ppr", "Peste des petits ruminants", "Peste des petits ruminants"),
         ("ppcb", "Péripneumonie contagieuse bovine", "Contagious bovine pleuropneumonia"),
@@ -182,7 +184,7 @@ def construire():
     settings = wb.create_sheet("settings")
     settings.append(["form_title", "form_id", "version", "default_language", "instance_name"])
     settings.append(["Suivi pastoral hebdomadaire / Weekly pastoral monitoring", "suivi_pastoral_hebdo",
-                     "2026121301", "Français (fr)", "concat(${site}, '_', ${date_observation})"])
+                     "2026122401", "Français (fr)", "concat(${site}, '_', ${date_observation})"])
 
     for feuille in (survey, choices, settings):
         for cellule in feuille[1]:

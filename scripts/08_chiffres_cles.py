@@ -93,6 +93,44 @@ c["zone_sud_sites"] = int((sites.km_natitingou <= 300).sum())
 zn = pd.read_csv(RES / "zone_natitingou_sites_par_an.csv").set_index("annee").sites_repondants
 c["zone_sud_sites_2022"], c["zone_sud_sites_2026"] = zn[2022], zn[2026]
 
+# Niger : le marché tient-il ? Kilos de mil achetés par un bélier, novembre 2026 contre 2023 à 2025
+kg = ind[(ind.pays == "Niger") & (ind.m == 11)].set_index("annee").kg_mil_pour_un_belier
+c["niger_kg_mil_2026"], c["niger_kg_mil_habituel"] = kg[2026], kg.loc[2023:2025].mean()
+prix = sm[(sm.pays == "Niger") & (sm.mois == "2026-11")]
+c["niger_kg_mil_sites"] = int((prix.prix_belier / prix.prix_mil_kg).count())
+rep = pd.read_sql("SELECT r.*, s.pays, substr(date_reponse, 1, 7) AS mois FROM reponses r JOIN sites s USING (code_site)", con)
+nn = rep[(rep.pays == "Niger") & (rep.mois == "2026-11")]
+bouc = (nn.groupby("code_site").prix_bouc.median() / nn.groupby("code_site").prix_mil_kg.median()).dropna()
+c["niger_bouc_sites"], c["niger_bouc_moins_de_90_kg"] = len(bouc), int((bouc < 90).sum())
+
+# Niger : direction des mouvements signalés en novembre 2026 (un site peut signaler les deux)
+mv = nn.dropna(subset=["type_mouvement"])
+c["niger_mouvement_sites"] = mv.code_site.nunique()
+c["niger_mouvement_sites_repondants"] = int(prix.mouvement_inhabituel.count())
+c["niger_mouvement_arrivees"] = mv[mv.type_mouvement.str.startswith("Arrivee")].code_site.nunique()
+c["niger_mouvement_departs"] = mv[mv.type_mouvement.str.startswith("Depart")].code_site.nunique()
+
+# L'alerte tient-elle avec une règle plus dure ? Site compté si la majorité de ses jours de réponse sont « insuffisants »
+rep["insuffisant"] = rep.paturage.map({"Insuffisante": 1.0, "Tres insuffisante": 1.0, "Moyenne": 0.0, "Suffisante": 0.0, "Tres suffisante": 0.0})
+maj = (rep.groupby(["pays", "mois", "code_site"]).insuffisant.mean().dropna() > 0.5).groupby(["pays", "mois"]).mean()
+c["niger_majorite_jours_2026"] = maj["Niger", "2026-11"]
+c["mali_majorite_jours_ecart"] = maj["Mali", "2026-11"] - maj["Mali"].reindex(["2023-11", "2024-11", "2025-11"]).mean()
+
+# Règle d'alerte rejouée sur tout le passé (décembre 2026 exclu, mois incomplet) : combien de fois sonne-t-elle ?
+long = pd.read_csv(RES / "indicateurs_long.csv")
+long = long[long.indicateur.str.startswith("part_") & (long.mois < "2026-12")]
+passe3 = long[["pays", "indicateur", "mois_num", "annee", "valeur"]].dropna()
+cas = long[long.sites_dans_le_calcul >= 10].dropna(subset=["valeur"]).merge(
+    passe3, on=["pays", "indicateur", "mois_num"], suffixes=("", "_passe"))
+cas = cas[(cas.annee - cas.annee_passe).between(1, 3)].groupby(["pays", "indicateur", "mois"]).agg(
+    valeur=("valeur", "first"), habituel=("valeur_passe", "mean"), annees=("valeur_passe", "size"))
+cas = cas[cas.annees >= 2]
+sonne = (cas.valeur - cas.habituel.round(1)).round(1) >= 15
+c["regle_cas"], c["regle_alertes"] = len(cas), int(sonne.sum())
+par_mois = sonne.groupby("mois").sum()
+c["regle_alertes_par_mois"], c["regle_mois_record"] = par_mois.mean(), int(par_mois.max())
+print("Mois le plus chargé en alertes :", par_mois.idxmax())
+
 out = RES / "chiffres_cles.csv"
 pd.Series(c, name="valeur").to_csv(out, header=True, index_label="chiffre")
 print(pd.Series(c).to_string())

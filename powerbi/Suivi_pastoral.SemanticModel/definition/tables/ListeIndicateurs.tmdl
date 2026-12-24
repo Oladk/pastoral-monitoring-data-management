@@ -1,24 +1,28 @@
 table ListeIndicateurs
+	lineageTag: 5a48e5d0-7460-4a51-a5c3-f4ce278a1997
 
 	column code
 		dataType: string
-		summarizeBy: none
-		sourceColumn: code
 		isHidden
 		isKey
+		lineageTag: 1612a417-d207-4d2b-9aff-18e1cba4cdd1
+		summarizeBy: none
+		sourceColumn: code
 
 	column libelle
 		dataType: string
+		lineageTag: 5c0af286-69d2-43df-a6fc-00d854a21b38
 		summarizeBy: none
 		sourceColumn: libelle
 		sortByColumn: ordre
 
 	column ordre
 		dataType: int64
+		isHidden
 		formatString: 0
+		lineageTag: df2e9f8b-6bf7-4bfc-b317-133473f9a6b5
 		summarizeBy: none
 		sourceColumn: ordre
-		isHidden
 
 	partition ListeIndicateurs = m
 		mode: import

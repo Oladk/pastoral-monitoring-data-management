@@ -1,85 +1,107 @@
 table Indicateurs
+	lineageTag: dc2ec579-bf0b-4f1d-99ba-087054c3baac
 
 	measure 'Valeur du mois' = IF(HASONEVALUE(Pays[pays]) && HASONEVALUE(ListeIndicateurs[libelle]), AVERAGE(Indicateurs[valeur]))
 		formatString: 0.0
+		lineageTag: 3ac96f64-0a69-4156-93ca-0eedaae662c0
 
 	measure 'Valeur en novembre' = CALCULATE([Valeur du mois], Indicateurs[mois_num] = 11)
 		formatString: 0.0
+		lineageTag: c086c804-76e2-44c6-8e0f-41d392e02255
 
 	measure 'Sites dans le calcul' = IF(HASONEVALUE(Pays[pays]) && HASONEVALUE(ListeIndicateurs[libelle]), SUM(Indicateurs[sites_dans_le_calcul]))
 		formatString: 0
+		lineageTag: 9295e541-484a-4e2d-b0aa-6dd21dae9acd
 
 	measure 'Sites répondants novembre 2026' = CALCULATE(SUM(Indicateurs[sites_repondants]), Indicateurs[mois] = "2026-11", Indicateurs[indicateur] = "taux_reponse")
 		formatString: 0
+		lineageTag: e02af355-5bcb-4944-8e31-85c82abcd49a
 
 	measure 'Alertes novembre 2026' = COUNTROWS(Alertes)
 		formatString: 0
+		lineageTag: 852de3c6-54f3-48c7-9bcc-89b2ec4e727a
 
 	measure 'Sites près de Natitingou' = SUM(ZoneNatitingou[sites_repondants])
 		formatString: 0
+		lineageTag: 669d1dea-4e8e-4ee0-9be7-45b6f9a03fe2
 
 	measure 'Sites près de Natitingou 2026' = CALCULATE(SUM(ZoneNatitingou[sites_repondants]), ZoneNatitingou[annee] = 2026)
 		formatString: 0
+		lineageTag: c0d025ef-5bf6-45b5-9f60-9d6c767c5cbf
 
 	measure 'Couleur novembre' = VAR annee = SELECTEDVALUE(Indicateurs[annee_texte]) RETURN IF(annee = "2026", IF(COUNTROWS(Alertes) > 0, "#C0392B", "#1F4E79"), "#9DB7D5")
+		lineageTag: 90695136-acdb-43d9-a830-a82d1333e6ba
 
 	measure 'Titre de l''indicateur' = IF(HASONEVALUE(Pays[pays]) && HASONEVALUE(ListeIndicateurs[libelle]), SELECTEDVALUE(ListeIndicateurs[libelle]) & " : " & SELECTEDVALUE(Pays[pays]), "Choisir un pays et un indicateur")
+		lineageTag: dce7d50e-edea-4569-a3e6-89942b5e939c
 
 	column pays
 		dataType: string
+		isHidden
+		lineageTag: acaa6643-d355-42f3-b52b-1758ae59e3f0
 		summarizeBy: none
 		sourceColumn: pays
-		isHidden
 
 	column mois
 		dataType: string
+		lineageTag: 221308f2-b71a-41c8-a677-c3a6aab4a73e
 		summarizeBy: none
 		sourceColumn: mois
 
 	column annee
 		dataType: int64
 		formatString: 0
+		lineageTag: 09700ce3-ccec-4b89-9fef-f448ce2ba8f8
 		summarizeBy: none
 		sourceColumn: annee
 
 	column mois_num
 		dataType: int64
 		formatString: 0
+		lineageTag: f70fd688-4d94-49c5-a3d3-336c73705015
 		summarizeBy: none
 		sourceColumn: mois_num
 
 	column sites_repondants
 		dataType: int64
 		formatString: 0
+		lineageTag: a5d82553-3655-4911-86d9-c8e7f2bdd14f
 		summarizeBy: none
 		sourceColumn: sites_repondants
 
 	column indicateur
 		dataType: string
+		isHidden
+		lineageTag: d9fd1443-aa9b-4cdd-b6da-f0da6f1b08ae
 		summarizeBy: none
 		sourceColumn: indicateur
-		isHidden
 
 	column valeur
 		dataType: double
 		formatString: 0.0
+		lineageTag: ec8efbb4-fd86-493b-bbd2-5586aee0115d
 		summarizeBy: none
 		sourceColumn: valeur
 
 	column sites_dans_le_calcul
 		dataType: double
 		formatString: 0.0
+		lineageTag: 5a049258-9dba-4df2-bfd1-77b3134e273d
 		summarizeBy: none
 		sourceColumn: sites_dans_le_calcul
 
 	column date_mois
 		dataType: dateTime
 		formatString: mmm yyyy
+		lineageTag: bf428407-66fa-4e70-84f0-1b20404ff7a0
 		summarizeBy: none
 		sourceColumn: date_mois
 
+		annotation UnderlyingDateTimeDataType = Date
+
 	column annee_texte
 		dataType: string
+		lineageTag: de987007-6da4-4973-a8dc-861677475a62
 		summarizeBy: none
 		sourceColumn: annee_texte
 		sortByColumn: annee

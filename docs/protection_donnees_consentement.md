@@ -14,7 +14,7 @@ Note de travail pour un dispositif de suivi pastoral avec des collecteurs sur le
 |---|---|
 | Ne collecter que ce qui sert | Le formulaire ne demande ni nom, ni téléphone, ni position GPS du collecteur, ni identifiant de l'appareil. Seules les métadonnées de début, de fin et de date de saisie sont gardées, pour contrôler la qualité |
 | Pseudonymiser | Le collecteur est identifié par un code (deux lettres et trois chiffres), dont la correspondance avec la personne est gardée à part, par le responsable du suivi |
-| Empêcher les fuites par le texte libre | Le commentaire du formulaire refuse toute suite de 8 chiffres ou plus, et le libellé rappelle de n'écrire ni nom ni numéro |
+| Empêcher les fuites par le texte libre | Le commentaire du formulaire refuse 8 chiffres ou plus, même séparés par un espace, un point ou un tiret (règle testée hors téléphone, à confirmer dans KoboCollect), et le libellé rappelle de n'écrire ni nom ni numéro |
 | Consentement éclairé | Première question du formulaire : à quoi servent les réponses, sans nom, possibilité d'arrêter. Sans accord, le formulaire s'arrête |
 | Publier seulement l'agrégé | Les indicateurs publiés sont des parts de sites par pays et par mois. Une part calculée sur moins de 10 sites ne déclenche pas d'alerte et doit être lue avec prudence |
 

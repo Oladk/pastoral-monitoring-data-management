@@ -183,7 +183,7 @@ shutil.copy(THEME_SOURCE, RP / "StaticResources" / "SharedResources" / "BaseThem
     "resourcePackages": [{"name": "SharedResources", "type": "SharedResources",
                           "items": [{"name": "Fluent2-CY26SU11", "path": "BaseThemes/Fluent2-CY26SU11.json", "type": "BaseTheme"}]}],
     "settings": {"useStylableVisualContainerHeader": True, "exportDataMode": "AllowSummarized", "defaultDrillFilterOtherVisuals": True,
-                 "allowChangeFilterTypes": True, "defaultFilterActionIsDataFilter": True, "useEnhancedTooltips": True, "useDefaultAggregateDisplayName": True}}, indent=2), encoding="utf-8")
+                 "allowChangeFilterTypes": True, "defaultFilterActionIsDataFilter": True, "useEnhancedTooltips": True, "useDefaultAggregateDisplayName": True, "locale": "fr-FR"}}, indent=2), encoding="utf-8")
 
 
 def lit(v):
@@ -268,12 +268,13 @@ def texte(page_dir, nom, x, y, w, h, lignes, taille="20pt", gras=True, ton=BLEU)
         indent=2, ensure_ascii=False), encoding="utf-8")
 
 
-def page(pid, nom):
+def page(pid, nom, sans_filtre=()):
     p = DEF / "pages" / pid
     p.mkdir()
     (p / "page.json").write_text(json.dumps({
         "$schema": "https://developer.microsoft.com/json-schemas/fabric/item/report/definition/page/2.1.0/schema.json",
-        "name": pid, "displayName": nom, "displayOption": "FitToPage", "height": 720, "width": 1280}, indent=2, ensure_ascii=False), encoding="utf-8")
+        "name": pid, "displayName": nom, "displayOption": "FitToPage", "height": 720, "width": 1280,
+        **({"visualInteractions": [{"source": s, "target": c, "type": "NoFilter"} for s, c in sans_filtre]} if sans_filtre else {})}, indent=2, ensure_ascii=False), encoding="utf-8")
     return p
 
 
@@ -281,7 +282,10 @@ SOURCE = ("Source : Action contre la Faim, sites sentinelles pastoraux (HDX, lic
           "Un site compte une fois par mois. Étude personnelle.")
 
 # ---------------------------------------------------------------- page 1 : novembre 2026
-p1 = page("p1novembre00000001", "Novembre 2026")
+# Les trois cartes donnent des totaux fixes : cliquer sur une alerte ou une barre ne doit pas les vider.
+CARTES_P1 = ["c1sites0000000002", "c1alertes00000003", "c1natitingou00004"]
+p1 = page("p1novembre00000001", "Novembre 2026",
+          [(s, c) for s in ["x1alertes00000005", "g1natitingou00007"] for c in CARTES_P1])
 texte(p1, "t1titre00000000001", 16, 12, 1248, 70,
       ["Novembre 2026 : cinq alertes, la plus forte sur le pâturage au Niger"])
 carte(p1, "c1sites0000000002", 16, 92, 300, "Sites répondants novembre 2026", "Sites qui ont répondu en novembre 2026",
@@ -302,7 +306,7 @@ visuel(p1, "x1alertes00000005", 16, 218, 760, 300, "tableEx",
        titre("Les alertes de novembre 2026", "Valeur habituelle : moyenne des mois de novembre 2023 à 2025 (Mali : 2024 et 2025, aucune réponse en novembre 2023)"))
 texte(p1, "t1lecture00000006", 16, 530, 760, 140,
       ["Lecture : au Niger, 48 % des sites signalent un pâturage insuffisant, contre 10 % d'habitude en novembre. "
-       "La hausse commence en septembre 2026 et touche toutes les régions du pays. Les données ne disent pas pourquoi : "
+       "La hausse se détache en octobre 2026 ; elle est la plus nette à Agadez et à Diffa. Les données ne disent pas pourquoi : "
        "c'est un signal à vérifier avec les équipes sur place, pas une conclusion."], "11pt", False, TEXTE)
 visuel(p1, "g1natitingou00007", 792, 218, 472, 450, "columnChart",
        {"queryState": {"Category": {"projections": [{**champ("ZoneNatitingou", "annee_texte"), "active": True}]},

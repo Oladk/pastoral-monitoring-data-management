@@ -8,6 +8,10 @@ model Model
 
 annotation __PBI_TimeIntelligenceEnabled = 0
 
+annotation PBI_QueryOrder = ["Indicateurs","Alertes","ZoneNatitingou","Pays","ListeIndicateurs","DossierDonnees"]
+
+annotation PBI_ProTooling = ["DevMode"]
+
 ref table Indicateurs
 ref table Alertes
 ref table ZoneNatitingou
@@ -15,3 +19,4 @@ ref table Pays
 ref table ListeIndicateurs
 
 ref cultureInfo fr-FR
+

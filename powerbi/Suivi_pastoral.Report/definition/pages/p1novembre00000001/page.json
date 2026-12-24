@@ -4,5 +4,37 @@
   "displayName": "Novembre 2026",
   "displayOption": "FitToPage",
   "height": 720,
-  "width": 1280
+  "width": 1280,
+  "visualInteractions": [
+    {
+      "source": "x1alertes00000005",
+      "target": "c1sites0000000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "x1alertes00000005",
+      "target": "c1alertes00000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "x1alertes00000005",
+      "target": "c1natitingou00004",
+      "type": "NoFilter"
+    },
+    {
+      "source": "g1natitingou00007",
+      "target": "c1sites0000000002",
+      "type": "NoFilter"
+    },
+    {
+      "source": "g1natitingou00007",
+      "target": "c1alertes00000003",
+      "type": "NoFilter"
+    },
+    {
+      "source": "g1natitingou00007",
+      "target": "c1natitingou00004",
+      "type": "NoFilter"
+    }
+  ]
 }

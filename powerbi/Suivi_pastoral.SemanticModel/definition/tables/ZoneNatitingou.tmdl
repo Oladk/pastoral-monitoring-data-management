@@ -1,19 +1,23 @@
 table ZoneNatitingou
+	lineageTag: d024613c-7549-45f3-a387-e0defac0a26f
 
 	column annee
 		dataType: int64
 		formatString: 0
+		lineageTag: 8f1868ff-350c-4bdb-b8f6-83948aa76b3d
 		summarizeBy: none
 		sourceColumn: annee
 
 	column sites_repondants
 		dataType: int64
 		formatString: 0
+		lineageTag: 314b9363-d890-4d9a-9bf1-8212803d3f71
 		summarizeBy: none
 		sourceColumn: sites_repondants
 
 	column annee_texte
 		dataType: string
+		lineageTag: b3a98c7d-daa6-4f79-955e-809eedda5d69
 		summarizeBy: none
 		sourceColumn: annee_texte
 		sortByColumn: annee

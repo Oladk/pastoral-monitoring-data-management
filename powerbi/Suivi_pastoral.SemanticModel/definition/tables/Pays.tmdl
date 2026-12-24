@@ -1,10 +1,12 @@
 table Pays
+	lineageTag: 1a6a6586-e4e5-48b2-b1ef-a5391248310a
 
 	column pays
 		dataType: string
+		isKey
+		lineageTag: fec72a50-6cd2-4efd-a716-965bc84f4acd
 		summarizeBy: none
 		sourceColumn: pays
-		isKey
 
 	partition Pays = m
 		mode: import

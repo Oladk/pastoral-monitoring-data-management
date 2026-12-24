@@ -11,6 +11,15 @@
           <text id="oui_non-1">
             <value>Non</value>
           </text>
+          <text id="oui_non_nsp-0">
+            <value>Oui</value>
+          </text>
+          <text id="oui_non_nsp-1">
+            <value>Non</value>
+          </text>
+          <text id="oui_non_nsp-2">
+            <value>Je ne sais pas</value>
+          </text>
           <text id="niveau-0">
             <value>Très insuffisante</value>
           </text>
@@ -58,6 +67,9 @@
           </text>
           <text id="etat-3">
             <value>Bon</value>
+          </text>
+          <text id="etat-4">
+            <value>Je ne sais pas</value>
           </text>
           <text id="maladie_type-0">
             <value>Peste des petits ruminants</value>
@@ -1705,6 +1717,15 @@
           <text id="oui_non-1">
             <value>No</value>
           </text>
+          <text id="oui_non_nsp-0">
+            <value>Yes</value>
+          </text>
+          <text id="oui_non_nsp-1">
+            <value>No</value>
+          </text>
+          <text id="oui_non_nsp-2">
+            <value>Don't know</value>
+          </text>
           <text id="niveau-0">
             <value>Very insufficient</value>
           </text>
@@ -1752,6 +1773,9 @@
           </text>
           <text id="etat-3">
             <value>Good</value>
+          </text>
+          <text id="etat-4">
+            <value>Don't know</value>
           </text>
           <text id="maladie_type-0">
             <value>Peste des petits ruminants</value>
@@ -3394,7 +3418,7 @@
         </translation>
       </itext>
       <instance>
-        <data id="suivi_pastoral_hebdo" version="2026121301">
+        <data id="suivi_pastoral_hebdo" version="2026122401">
           <debut/>
           <fin/>
           <jour/>
@@ -3450,6 +3474,22 @@
           <item>
             <itextId>oui_non-1</itextId>
             <name>non</name>
+          </item>
+        </root>
+      </instance>
+      <instance id="oui_non_nsp">
+        <root>
+          <item>
+            <itextId>oui_non_nsp-0</itextId>
+            <name>oui</name>
+          </item>
+          <item>
+            <itextId>oui_non_nsp-1</itextId>
+            <name>non</name>
+          </item>
+          <item>
+            <itextId>oui_non_nsp-2</itextId>
+            <name>nsp</name>
           </item>
         </root>
       </instance>
@@ -3526,6 +3566,10 @@
           <item>
             <itextId>etat-3</itextId>
             <name>bon</name>
+          </item>
+          <item>
+            <itextId>etat-4</itextId>
+            <name>nsp</name>
           </item>
         </root>
       </instance>
@@ -6528,11 +6572,11 @@
       <bind nodeset="/data/securite/type_mouvement" type="string" relevant=" /data/securite/mouvement_inhabituel  = 'oui'" required="true()"/>
       <bind nodeset="/data/marche" relevant=" /data/consentement  = 'oui'"/>
       <bind nodeset="/data/marche/marche_accessible" type="string" required="true()"/>
-      <bind nodeset="/data/marche/prix_belier" type="int" relevant=" /data/marche/marche_accessible  = 'oui'" constraint="if( /data/identification/monnaie  = 'FCFA', . &gt;= 10000 and . &lt;= 300000, . &gt;= 1000 and . &lt;= 30000)" jr:constraintMsg="jr:itext('/data/marche/prix_belier:jr:constraintMsg')"/>
-      <bind nodeset="/data/marche/prix_mil_kg" type="int" relevant=" /data/marche/marche_accessible  = 'oui'" constraint="if( /data/identification/monnaie  = 'FCFA', . &gt;= 50 and . &lt;= 1500, . &gt;= 5 and . &lt;= 150)" jr:constraintMsg="jr:itext('/data/marche/prix_mil_kg:jr:constraintMsg')"/>
+      <bind nodeset="/data/marche/prix_belier" type="int" constraint="if( /data/identification/monnaie  = 'FCFA', . &gt;= 10000 and . &lt;= 300000, . &gt;= 1000 and . &lt;= 30000)" jr:constraintMsg="jr:itext('/data/marche/prix_belier:jr:constraintMsg')"/>
+      <bind nodeset="/data/marche/prix_mil_kg" type="int" constraint="if( /data/identification/monnaie  = 'FCFA', . &gt;= 50 and . &lt;= 1500, . &gt;= 5 and . &lt;= 150)" jr:constraintMsg="jr:itext('/data/marche/prix_mil_kg:jr:constraintMsg')"/>
       <bind nodeset="/data/marche/kg_mil_pour_un_belier" type="string" calculate="if( /data/marche/prix_belier  != '' and  /data/marche/prix_mil_kg  != '', round( /data/marche/prix_belier  div  /data/marche/prix_mil_kg , 0), '')"/>
       <bind nodeset="/data/marche/rappel_termes_echange" readonly="true()" type="string" relevant=" /data/marche/kg_mil_pour_un_belier  != ''"/>
-      <bind nodeset="/data/commentaire" type="string" relevant=" /data/consentement  = 'oui'" constraint="not(regex(., '[0-9]{8,}'))" jr:constraintMsg="jr:itext('/data/commentaire:jr:constraintMsg')"/>
+      <bind nodeset="/data/commentaire" type="string" relevant=" /data/consentement  = 'oui'" constraint="not(regex(., '[\s\S]*([0-9][ .\-]?){8,}[\s\S]*'))" jr:constraintMsg="jr:itext('/data/commentaire:jr:constraintMsg')"/>
       <bind nodeset="/data/meta/instanceID" type="string" readonly="true()" jr:preload="uid"/>
       <bind nodeset="/data/meta/instanceName" type="string" calculate="concat( /data/identification/site , '_',  /data/identification/date_observation )"/>
     </model>
@@ -6617,7 +6661,7 @@
       </select1>
       <select1 ref="/data/sante/maladie">
         <label ref="jr:itext('/data/sante/maladie:label')"/>
-        <itemset nodeset="instance('oui_non')/root/item">
+        <itemset nodeset="instance('oui_non_nsp')/root/item">
           <value ref="name"/>
           <label ref="jr:itext(itextId)"/>
         </itemset>
@@ -6631,7 +6675,7 @@
       </select>
       <select1 ref="/data/sante/mortalite_importante">
         <label ref="jr:itext('/data/sante/mortalite_importante:label')"/>
-        <itemset nodeset="instance('oui_non')/root/item">
+        <itemset nodeset="instance('oui_non_nsp')/root/item">
           <value ref="name"/>
           <label ref="jr:itext(itextId)"/>
         </itemset>
@@ -6641,7 +6685,7 @@
       <label ref="jr:itext('/data/securite:label')"/>
       <select1 ref="/data/securite/conflit">
         <label ref="jr:itext('/data/securite/conflit:label')"/>
-        <itemset nodeset="instance('oui_non')/root/item">
+        <itemset nodeset="instance('oui_non_nsp')/root/item">
           <value ref="name"/>
           <label ref="jr:itext(itextId)"/>
         </itemset>
@@ -6655,14 +6699,14 @@
       </select1>
       <select1 ref="/data/securite/insecurite">
         <label ref="jr:itext('/data/securite/insecurite:label')"/>
-        <itemset nodeset="instance('oui_non')/root/item">
+        <itemset nodeset="instance('oui_non_nsp')/root/item">
           <value ref="name"/>
           <label ref="jr:itext(itextId)"/>
         </itemset>
       </select1>
       <select1 ref="/data/securite/mouvement_inhabituel">
         <label ref="jr:itext('/data/securite/mouvement_inhabituel:label')"/>
-        <itemset nodeset="instance('oui_non')/root/item">
+        <itemset nodeset="instance('oui_non_nsp')/root/item">
           <value ref="name"/>
           <label ref="jr:itext(itextId)"/>
         </itemset>
@@ -6679,7 +6723,7 @@
       <label ref="jr:itext('/data/marche:label')"/>
       <select1 ref="/data/marche/marche_accessible">
         <label ref="jr:itext('/data/marche/marche_accessible:label')"/>
-        <itemset nodeset="instance('oui_non')/root/item">
+        <itemset nodeset="instance('oui_non_nsp')/root/item">
           <value ref="name"/>
           <label ref="jr:itext(itextId)"/>
         </itemset>
